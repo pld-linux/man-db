@@ -7,7 +7,7 @@ Summary:	Tools for searching and reading man pages
 Summary(pl.UTF-8):	Narzędzia do przeszukiwania i czytania stron podręcznika man
 Name:		man-db
 Version:	2.13.1
-Release:	1
+Release:	2
 # project man-db  GPLv2+
 # Gnulib part     GPLv3+
 License:	GPL v2+ and GPL v3+
@@ -20,6 +20,9 @@ Source2:	%{name}.sysconfig
 Patch0:		sgr.patch
 # recent nroff uses times()
 Patch1:		%{name}-sandbox.patch
+# https://gitlab.com/man-db/man-db/-/issues/33 - same name in two sections with
+# differing compression drops a multi key content entry, corrupting the index
+Patch2:		%{name}-multikey.patch
 URL:		https://man-db.gitlab.io/man-db/
 BuildRequires:	gdbm-devel
 BuildRequires:	gettext-tools >= 0.18.3
@@ -71,6 +74,7 @@ man (nazywanych man-pages): man, whatis, apropos, manpath i lexgrog:
 %setup -q
 %patch -P0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
 
 %build
 %configure \
